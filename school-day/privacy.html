@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학교 한 장 개인정보처리방침</title>
+<style>
+  :root { color-scheme: light dark; --bg: #FBF7EC; --fg: #26352E; --sub: #55665D; --line: rgba(47,93,80,.18); --accent: #2F5D50; --box: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141A17; --fg: #E4ECE7; --sub: #A9B8AF; --line: rgba(143,208,184,.2); --accent: #8FD0B8; --box: #1E2622; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; line-height: 1.35; margin: 0 0 4px; }
+  .meta { color: var(--sub); font-size: 14px; margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--accent); }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  .box { background: var(--box); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--sub); font-weight: 600; white-space: nowrap; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>「학교 한 장」 개인정보처리방침</h1>
+<p class="meta">개발자: LEEJUNGJUN · 시행일: 2026년 11월 20일</p>
+
+<div class="box">
+  <strong>요약</strong>
+  <ul>
+    <li>회원가입·로그인이 없고, 이름·학번·생년월일·전화번호·이메일·위치를 묻거나 모으지 않습니다.</li>
+    <li>급식·학사일정을 받으려고 학교 검색어, 고른 학교의 기관 코드, 날짜를 개발자 서버에 보냅니다. 서버는 누가 보냈는지 기록하지 않습니다.</li>
+    <li>사용자가 고른 <strong>알레르기 식재료는 휴대폰 안에만 저장</strong>되고 어디로도 보내지 않습니다.</li>
+    <li>화면 아래 배너 광고는 Google AdMob 이 보여 주며, 맞춤형(관심 기반) 광고는 요청하지 않습니다. Google 이 광고 ID 등 일부 정보를 수집합니다(아래 4).</li>
+  </ul>
+</div>
+
+<h2>1. 앱이 개발자 서버로 보내는 정보</h2>
+<p>앱은 나이스 교육정보 개방 포털의 급식·학사일정·학교 목록을 받기 위해 개발자가 운영하는 서버(<code>school-day-proxy.leejj90.workers.dev</code>)에 요청을 보냅니다. 요청에 담기는 내용은 다음뿐입니다.</p>
+<table>
+  <tr><th>항목</th><td>학교를 찾을 때 입력한 검색어(학교 이름), 고른 학교의 교육청 코드와 학교 코드(공개된 기관 코드), 조회할 날짜·기간</td></tr>
+  <tr><th>목적</th><td>나이스 자료를 받아 화면에 보여 주기</td></tr>
+  <tr><th>보관</th><td>서버 코드는 요청자 정보(IP 주소 등)를 기록하거나 저장하지 않습니다. 같은 학교를 보는 사람끼리 나이스 호출을 줄이기 위해, 요청 내용(검색어·학교 코드·날짜)을 열쇠로 나이스 응답을 서버에 잠시 보관합니다(급식 6시간, 학사일정 12시간, 학교 목록 7일). 이 보관 자료는 누가 요청했는지와 연결되지 않습니다.</td></tr>
+</table>
+<p>서버는 받은 요청으로 나이스 교육정보 개방 포털(open.neis.go.kr)을 조회합니다. 이때 사용자의 IP 주소나 기기 정보는 나이스로 전달되지 않습니다.</p>
+<p>인터넷 통신의 특성상 요청을 보낼 때 기기의 IP 주소와 앱(웹뷰)의 기본 요청 정보가 서버 호스팅 업체에 전달됩니다(아래 5).</p>
+
+<h2>2. 휴대폰에 저장하는 정보</h2>
+<ul>
+  <li>고른 학교, 내가 고른 알레르기 식재료, 하루치 급식·일정(다시 열 때 빨리 보여 주기 위한 임시 저장)을 휴대폰 안(앱 전용 저장 공간)에 저장합니다.</li>
+  <li><strong>알레르기 정보는 개발자 서버에도, 광고 SDK 에도 보내지 않습니다.</strong> 오늘 급식을 공유할 때도 담기지 않습니다.</li>
+  <li>앱을 지우거나 Android 설정에서 「앱 데이터 삭제」를 하면 지워집니다.</li>
+  <li><strong>Android 자동 백업</strong>: 이 앱은 Android 자동 백업을 허용합니다. 사용자가 기기에서 Google 백업을 켜 두었다면 위 저장값이 사용자의 Google 계정 백업에 포함되어 새 기기로 옮겨질 수 있습니다. 이 백업은 Google 이 사용자 계정에 보관하며 개발자는 볼 수 없습니다.</li>
+</ul>
+<p>앱이 요청하는 권한은 인터넷 연결, 진동(버튼 누름 반응), 그리고 광고 SDK(Google Mobile Ads)가 함께 넣는 권한(네트워크 상태 확인 · 광고 ID · 광고 측정 · 광고 주제(Topics) · 백그라운드 작업 실행 · 화면 꺼짐 중 작업 유지)입니다. 개발자가 직접 쓰는 것은 인터넷 · 진동뿐입니다. 위치·카메라·연락처 권한은 요청하지 않습니다.</p>
+
+<h2>3. 공유</h2>
+<p>「공유하기」를 누르면 학교 이름·날짜·끼니·메뉴·자료 출처를 담은 글이 Android 공유 화면으로 넘어가고, 사용자가 고른 앱으로만 전달됩니다. 개발자는 이 내용을 받지 않습니다.</p>
+
+<h2>4. 광고 — Google AdMob</h2>
+<p>앱 화면 아래에 Google AdMob 배너 광고를 표시합니다. 이 앱은 모든 광고 요청에서 <strong>맞춤형(관심 기반) 광고와 리마케팅을 요청하지 않고</strong>, 광고 내용 등급을 모든 연령에 맞는 수준(G)으로 제한합니다. 다만 광고를 보여 주고 부정 클릭을 막기 위해 Google Mobile Ads SDK 가 다음 정보를 자동으로 수집해 Google 로 보냅니다(Google 공개 안내 기준).</p>
+<table>
+  <tr><th>IP 주소</th><td>기기의 대략적인 위치를 추정하는 데 쓰일 수 있음</td></tr>
+  <tr><th>앱 이용 기록</th><td>앱 실행, 광고 탭 등 상호작용</td></tr>
+  <tr><th>진단 정보</th><td>앱 실행 시간, 멈춤 비율 등 앱·SDK 성능 정보</td></tr>
+  <tr><th>기기 식별자</th><td>Android 광고 ID, 앱 세트 ID</td></tr>
+</table>
+<p>Google 안내에 따르면 이 정보는 전송 중 TLS 로 암호화됩니다. 광고 ID 는 Android 설정(설정 › 개인정보 보호 › 광고 등, 기기마다 메뉴 이름이 다를 수 있음)에서 재설정하거나 삭제할 수 있습니다.</p>
+<p>Google 의 정보 처리는 Google 의 정책을 따릅니다: <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>, <a href="https://policies.google.com/technologies/partner-sites">Google 파트너 사이트에서의 데이터 사용</a>.</p>
+
+<h2>5. 서버 호스팅 — Cloudflare</h2>
+<p>개발자 서버는 Cloudflare, Inc. 의 Cloudflare Workers 에서 운영되며 위 1의 보관 자료는 Cloudflare D1 에 저장됩니다. 요청이 서버에 닿을 때 Cloudflare 가 서비스 제공·보안(공격 차단 등)을 위해 IP 주소 등 통신 정보를 처리할 수 있으며, 이는 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 개인정보처리방침</a>을 따릅니다. 개발자는 이 서버에 요청자 기록을 저장하는 설정을 하지 않았습니다.</p>
+
+<h2>6. 제3자 제공·판매</h2>
+<p>개발자는 사용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 위 4(Google 광고)와 5(Cloudflare 호스팅)는 앱을 운영하기 위해 쓰는 서비스입니다. 분석 도구는 쓰지 않습니다.</p>
+
+<h2>7. 보관과 파기</h2>
+<p>개발자가 사용자를 알아볼 수 있는 형태로 보관하는 개인정보는 없습니다. 휴대폰에 저장된 값은 앱 삭제·앱 데이터 삭제 시 지워지고, 서버의 보관 자료는 위 1의 기간이 지나면 새 자료로 바뀌거나 지워집니다. Google 이 수집한 광고 관련 정보의 보관·삭제는 Google 정책을 따릅니다.</p>
+
+<h2>8. 아동·청소년</h2>
+<p>이 앱은 중·고등학생과 학부모·교사가 학교 급식과 일정을 보는 앱이며, 만 13세 미만 어린이를 주 대상으로 하지 않습니다. 이 앱은 이름·생년월일 등 개인을 알아볼 수 있는 정보를 받지 않고, 학생 이용자를 고려해 모든 사용자에게 맞춤형 광고를 요청하지 않습니다. 보호자께서 문의하실 내용이 있으면 아래 연락처로 보내 주세요.</p>
+
+<h2>9. 이용자의 권리와 문의</h2>
+<p>개인정보와 관련한 문의, 열람·삭제 요청은 아래 이메일로 보내 주세요. 개발자는 사용자를 알아볼 수 있는 정보를 보관하지 않으므로, 대부분의 경우 앱 삭제 또는 앱 데이터 삭제로 휴대폰 안의 정보가 모두 지워집니다.</p>
+<p>개인정보 보호 책임자·문의처: LEEJUNGJUN · <a href="mailto:leejj90@naver.com">leejj90@naver.com</a></p>
+
+<h2>10. 데이터 출처</h2>
+<p>앱이 보여 주는 급식·학사일정·학교 정보는 교육부·시도교육청이 나이스 교육정보 개방 포털(open.neis.go.kr)에 공개한 자료입니다. 이 앱은 교육부·교육청·학교가 만들거나 후원하는 공식 앱이 아닙니다.</p>
+
+<h2>11. 변경</h2>
+<p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 알립니다.</p>
+<p class="meta">시행일: 2026년 11월 20일</p>
+</main>
+</body>
+</html>
